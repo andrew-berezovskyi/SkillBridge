@@ -1,0 +1,25 @@
+<div id="workshop-grid" class="position-relative">
+    <div class="htmx-indicator loading-bar"></div>
+    <div class="row g-4">
+    {% for workshop in page_obj %}
+        <div class="col-md-6 col-lg-4">
+            <article class="workshop-card h-100">
+                <div class="card-accent accent-{{ forloop.counter0|divisibleby:3 }}">
+                    <span class="category-chip">{{ workshop.category.icon }} {{ workshop.category.name }}</span>
+                    <span class="format-chip">{{ workshop.get_format_display }}</span>
+                </div>
+                <div class="p-4 d-flex flex-column h-100">
+                    <div class="date-line mb-3"><strong>{{ workshop.starts_at|date:"d M" }}</strong><span>{{ workshop.starts_at|date:"H:i" }} · {{ workshop.duration_minutes }} хв</span></div>
+                    <h3 class="h5 fw-bold"><a class="stretched-link text-decoration-none text-dark" href="{{ workshop.get_absolute_url }}">{{ workshop.title }}</a></h3>
+                    <p class="text-secondary flex-grow-1">{{ workshop.short_description }}</p>
+                    <div class="d-flex justify-content-between align-items-center border-top pt-3 mt-2 small"><span>від <strong>{{ workshop.organizer.first_name|default:workshop.organizer.username }}</strong></span><span class="seats {% if workshop.seats_left == 0 %}text-danger{% endif %}">{{ workshop.seats_left }} місць</span></div>
+                </div>
+            </article>
+        </div>
+    {% empty %}
+        <div class="col-12"><div class="empty-state"><div class="display-5">🔎</div><h3 class="h5 mt-3">Нічого не знайдено</h3><p class="text-secondary mb-0">Спробуйте змінити фільтри або пошуковий запит.</p></div></div>
+    {% endfor %}
+    </div>
+    {% if page_obj.paginator.num_pages > 1 %}<nav class="mt-5" aria-label="Навігація сторінками"><ul class="pagination justify-content-center">{% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Назад</a></li>{% endif %}<li class="page-item active"><span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>{% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Далі</a></li>{% endif %}</ul></nav>{% endif %}
+</div>
+

@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block title %}Видалити зустріч{% endblock %}{% block content %}<section class="container py-5"><div class="form-shell text-center"><div class="display-4">🗑️</div><h1 class="h3 fw-bold mt-3">Видалити «{{ object.title }}»?</h1><p class="text-secondary">Цю дію не можна скасувати, усі реєстрації також буде видалено.</p><form method="post">{% csrf_token %}<button class="btn btn-danger" type="submit">Так, видалити</button><a class="btn btn-light" href="{{ object.get_absolute_url }}">Повернутися</a></form></div></section>{% endblock %}
+

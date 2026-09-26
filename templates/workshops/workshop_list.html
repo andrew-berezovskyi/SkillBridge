@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}SkillBridge — обмінюйся знаннями{% endblock %}
+{% block content %}
+<section class="hero-section">
+    <div class="container py-5 py-lg-6">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <span class="eyebrow">Навчання від людей для людей</span>
+                <h1 class="display-3 fw-bold mt-3">Знання стають ціннішими, коли ними <span>діляться.</span></h1>
+                <p class="lead text-secondary mt-4 mb-4">Знаходьте камерні воркшопи поруч, знайомтеся з практиками та проводьте власні зустрічі.</p>
+                <a href="#catalog" class="btn btn-primary btn-lg px-4">Знайти зустріч</a>
+                {% if not user.is_authenticated %}<a href="{% url 'workshops:signup' %}" class="btn btn-outline-dark btn-lg px-4 ms-2">Стати ментором</a>{% endif %}
+            </div>
+            <div class="col-lg-5">
+                <div class="hero-card">
+                    <div class="floating-pill pill-one">🎨 Творчість</div>
+                    <div class="floating-pill pill-two">💻 Технології</div>
+                    <div class="hero-illustration"><span>∞</span><p>Навчайся.<br>Ділись.<br>Зростай.</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="catalog" class="container py-5" x-data="{ filtersOpen: false }">
+    <div class="d-flex align-items-end justify-content-between mb-4">
+        <div><span class="eyebrow">Найближчим часом</span><h2 class="display-6 fw-bold mb-0 mt-2">Відкрийте щось нове</h2></div>
+        <button class="btn btn-outline-dark d-md-none" @click="filtersOpen = !filtersOpen">Фільтри</button>
+    </div>
+    <form id="filters" class="filter-panel mb-4" :class="filtersOpen ? 'd-grid' : 'd-none d-md-grid'"
+          hx-get="{% url 'workshops:list' %}" hx-target="#workshop-grid" hx-push-url="true" hx-trigger="input changed delay:350ms, change">
+        <input class="form-control" type="search" name="q" value="{{ filters.query }}" placeholder="Пошук за назвою або темою…" aria-label="Пошук">
+        <select class="form-select" name="category"><option value="">Усі категорії</option>{% for category in categories %}<option value="{{ category.slug }}" {% if filters.category == category.slug %}selected{% endif %}>{{ category.icon }} {{ category.name }}</option>{% endfor %}</select>
+        <select class="form-select" name="format"><option value="">Будь-який формат</option>{% for value, label in formats %}<option value="{{ value }}" {% if filters.workshop_format == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+    </form>
+    {% include 'workshops/partials/workshop_grid.html' %}
+</section>
+<section class="how-it-works py-5"><div class="container py-4"><div class="text-center mb-5"><span class="eyebrow">Просто почати</span><h2 class="fw-bold mt-2">Три кроки до нової навички</h2></div><div class="row g-4 text-center"><div class="col-md-4"><div class="step-number">01</div><h3 class="h5 fw-bold">Оберіть тему</h3><p class="text-secondary">Скористайтеся пошуком і зручними фільтрами.</p></div><div class="col-md-4"><div class="step-number">02</div><h3 class="h5 fw-bold">Зареєструйтеся</h3><p class="text-secondary">Одне натискання — і місце за вами.</p></div><div class="col-md-4"><div class="step-number">03</div><h3 class="h5 fw-bold">Навчайтесь разом</h3><p class="text-secondary">Приходьте, практикуйтеся та знайомтеся.</p></div></div></div></section>
+{% endblock %}
+
