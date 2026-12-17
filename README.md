@@ -1,5 +1,7 @@
 # SkillBridge
 
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+
 [![CI](https://github.com/andrew-berezovskyi/SkillBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-berezovskyi/SkillBridge/actions/workflows/ci.yml)
 
 SkillBridge is a server-rendered Django application for discovering and organizing small community workshops. Visitors can find an upcoming session, participants can reserve a place, and organizers can manage their own workshops. The interface is in Ukrainian.
@@ -76,4 +78,4 @@ This educational project exercises Django ORM query design, database constraints
 
 ## License
 
-[MIT License](LICENSE).
+The project’s original code and documentation in this and later Apache-licensed revisions are available under the [Apache License 2.0](LICENSE). The [original MIT license](LICENSES/MIT-2026.txt) remains in effect for copies previously distributed under MIT. See [NOTICE](NOTICE) and [Third-party notices](THIRD_PARTY_NOTICES.md) for attribution and separate terms.
