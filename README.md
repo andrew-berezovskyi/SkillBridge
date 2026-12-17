@@ -1,6 +1,6 @@
 # SkillBridge
 
-[![CI](https://github.com/andrew-berezovskyi/SkillBridge-Django/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-berezovskyi/SkillBridge-Django/actions/workflows/ci.yml)
+[![CI](https://github.com/andrew-berezovskyi/SkillBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-berezovskyi/SkillBridge/actions/workflows/ci.yml)
 
 SkillBridge is a server-rendered Django application for discovering and organizing small community workshops. Visitors can find an upcoming session, participants can reserve a place, and organizers can manage their own workshops. The interface is in Ukrainian.
 
@@ -31,8 +31,8 @@ A workshop belongs to an organizer and a category. An enrollment connects a user
 Use Git and Python 3.12. Clone the repository and create a virtual environment.
 
 ```bash
-git clone https://github.com/andrew-berezovskyi/SkillBridge-Django.git
-cd SkillBridge-Django
+git clone https://github.com/andrew-berezovskyi/SkillBridge.git
+cd SkillBridge
 python -m venv .venv
 ```
 
@@ -68,7 +68,7 @@ coverage run manage.py test
 coverage report
 ```
 
-The [test suite](workshops/tests.py) covers model behavior, catalog filters, HTMX partials, authentication and ownership, method restrictions, enrollment toggling, and capacity limits. The [CI workflow](.github/workflows/ci.yml) adds a migration check and a coverage threshold. Its recorded run for the initial implementation stopped at the migration check.
+The [test suite](workshops/tests.py) covers model behavior, catalog filters, HTMX partials, authentication and ownership, method restrictions, enrollment toggling, and capacity limits. The [CI workflow](.github/workflows/ci.yml) adds a migration check and a coverage threshold. CI checks for missing migrations, applies them to a clean SQLite database, and enforces the coverage threshold.
 
 ## Project status
 
